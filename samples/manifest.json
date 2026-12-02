@@ -1,0 +1,30 @@
+[
+  {
+    "file": "northstar-q3.txt",
+    "company": "northstar",
+    "quarter": "Q3",
+    "kind": "filing",
+    "year": 2025
+  },
+  {
+    "file": "northstar-q2.txt",
+    "company": "northstar",
+    "quarter": "Q2",
+    "kind": "filing",
+    "year": 2025
+  },
+  {
+    "file": "vela-call.txt",
+    "company": "vela",
+    "quarter": "Q3",
+    "kind": "earnings",
+    "year": 2025
+  },
+  {
+    "file": "vela-contract.txt",
+    "company": "vela",
+    "quarter": "Q3",
+    "kind": "contract",
+    "year": 2025
+  }
+]
