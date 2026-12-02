@@ -43,8 +43,12 @@ class SQLiteStore:
 class ChromaStore:
     def __init__(self, path, space):
         import chromadb
-        self.collection = chromadb.PersistentClient(path=path).get_or_create_collection(
+        self.client = chromadb.PersistentClient(path=path)
+        self.collection = self.client.get_or_create_collection(
             "sentences-"+space,metadata={"hnsw:space":"cosine"},embedding_function=None)
+
+    def close(self):
+        self.client.close()
 
     def put(self, rows):
         for i in range(0,len(rows),128):

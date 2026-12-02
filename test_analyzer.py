@@ -1,7 +1,9 @@
 import importlib.util
+from io import BytesIO
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from analyzer import Encoder, SQLiteStore, ChromaStore, chunks, ingest, ask, scope
 
@@ -42,6 +44,17 @@ class AnalyzerTests(unittest.TestCase):
         self.seed(self.store)
         self.assertEqual(before,self.store.search(self.encoder.encode(["risk"])[0],{},20))
 
+    def test_model_quote_must_match_its_cited_source(self):
+        question = "What were the risk factors for Q3 2025?"
+        filters = {"company": "northstar"}
+        for proposed in ["supplier delays", "fabricated comparison period"]:
+            content = json.dumps({"passages": [{"label": "S1", "quote": proposed}]})
+            reply = BytesIO(json.dumps({"message": {"content": content}}).encode())
+            with patch("analyzer.urlopen", return_value=reply):
+                result = ask(self.store, self.encoder, question, filters, 1, model="test")
+            expected = proposed if proposed == "supplier delays" else result["evidence"][0]["quote"]
+            self.assertEqual(result["answer"], expected + " [S1]")
+
     def test_ambiguous_period(self):
         with self.assertRaises(ValueError):
             scope("Compare Q2 and Q3",{})
@@ -50,6 +63,7 @@ class AnalyzerTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("chromadb"),"install chromadb")
     def test_chroma(self):
         store = ChromaStore(str(self.folder/"chroma"),"hash")
+        self.addCleanup(store.close)
         self.seed(store)
         r = ask(store,self.encoder,"risk factors for Q3 2025",{"company":"northstar"},1)
         self.assertIn("supplier delays",r["answer"])

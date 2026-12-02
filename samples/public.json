@@ -1,0 +1,5 @@
+[
+  {"file":"apple-fy2025-q3-10q.pdf","url":"https://s2.q4cdn.com/470004039/files/doc_earnings/2025/q3/filing/10Q-Q3-2025-as-filed.pdf","company":"apple","year":2025,"quarter":"Q3","kind":"filing"},
+  {"file":"alphabet-2025-q3-call.pdf","url":"https://s206.q4cdn.com/479360582/files/doc_events/2025/Oct/29/2025_Q3_Earnings_Transcript.pdf","company":"alphabet","year":2025,"quarter":"Q3","kind":"earnings"},
+  {"file":"microsoft-services-agreement-2024.pdf","url":"https://www.microsoft.com/content/dam/microsoft/mlsd/documents/servicesagreement/MSA_2024_en-us.pdf","company":"microsoft","year":2024,"quarter":"Q3","kind":"contract"}
+]

@@ -1,2 +1,3 @@
 unstructured[pdf]>=0.16,<1
+unstructured-inference>=1.6.12,<2; platform_system == "Windows" and python_version == "3.11"
 

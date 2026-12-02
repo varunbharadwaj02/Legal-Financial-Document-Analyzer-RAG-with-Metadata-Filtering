@@ -17,6 +17,18 @@ The first query returns supplier delays and copper price volatility, source nort
 
 ## Semantic retrieval and PDFs
 
+### Index public documents
+
+Install `requirements.txt`, then run these commands from the project folder. The public manifest downloads Apple's FY2025 Q3 Form 10-Q, Alphabet's Q3 2025 earnings call transcript and the 2024 Microsoft Services Agreement directly from their publishers. Filing and earnings periods use the issuer's fiscal labels. Contract metadata uses the effective date's calendar quarter. The manifest in `samples/public.json` records the source URLs.
+
+~~~powershell
+python analyzer.py --backend chroma --encoder minilm seed --public --engine llama
+python analyzer.py --backend chroma --encoder minilm ask "How did Google Cloud revenue change in Q3 2025?" --company alphabet --kind earnings --model llama3.2:latest
+python check_retrieval.py --backend chroma
+~~~
+
+The generated-answer command requires Ollama running locally with the named model installed. With PostgreSQL configured as described below, substitute `--backend postgres` in all three commands. To ingest with Unstructured, install `requirements-ocr.txt` and add `--parser unstructured` to the seed command. Use a fresh index when comparing parsers. The retrieval check runs three scoped questions, validates the passage metadata and context, then reports median and maximum warm latency across 15 queries including embedding time.
+
 ~~~powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
@@ -35,7 +47,7 @@ Supply your own filing.pdf for the ingest command. MiniLM downloads its embeddin
 | --backend chroma | Persistent Chroma collection with native metadata predicates and cosine vector search. |
 | --backend postgres | PostgreSQL with pgvector, parameterized metadata predicates and exact cosine ranking. |
 | --encoder minilm | Learned sentence embeddings. Use the same backend and encoder when ingesting and querying. |
-| ask ... --model qwen2.5:3b | Generates an answer from retrieved evidence using that installed Ollama model on localhost. Default output quotes the matched sentences. |
+| ask ... --model qwen2.5:3b | Composes a cited extractive answer using the installed Ollama model on localhost. Default output quotes the matched sentences. |
 
 To use PostgreSQL, start a pgvector-enabled database. For example, with Docker Desktop running:
 
@@ -46,7 +58,7 @@ $env:DATABASE_URL = "postgresql://postgres:localdemo@localhost:5433/postgres"
 .\.venv\Scripts\python analyzer.py --backend postgres ask "What were the risk factors for Q2 2025?" --company northstar --k 1
 ~~~
 
-The database role needs permission to enable the vector extension on first use. To use generated answers, start Ollama and pull the chosen model. Responses include retrieved passages for checking model claims. The generator checks citation labels for validity. It does not verify factual entailment.
+The database role needs permission to enable the vector extension on first use. To use generated answers, start Ollama and pull the chosen model. Responses include retrieved passages for checking model claims. The generator selects passages from the retrieved windows. Each selected quotation must occur in its cited source window. If the model supplies only unverifiable quotations, the CLI returns the original retrieved sentences.
 
 ## Index behavior
 
