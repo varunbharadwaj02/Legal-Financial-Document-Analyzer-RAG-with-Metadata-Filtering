@@ -22,10 +22,13 @@ jobs:
   integrations:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      NLTK_DATA: ${{ github.workspace }}/.venv/nltk_data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: python -m pip install "chromadb>=1.5.9,<2" "llama-index-core>=0.12,<1" PyPDF2==3.0.1
+      - run: python -m nltk.downloader -e -d "$NLTK_DATA" stopwords punkt_tab
       - run: python -m unittest -v

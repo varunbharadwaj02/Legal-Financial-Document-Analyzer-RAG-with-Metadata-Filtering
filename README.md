@@ -38,7 +38,11 @@ Create a virtual environment for the optional integrations. In PowerShell, run t
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+$env:NLTK_DATA = Join-Path $PWD ".venv\nltk_data"
+python -m nltk.downloader -e -d "$env:NLTK_DATA" stopwords punkt_tab
 ~~~
+
+The LlamaIndex sentence parser uses these NLTK resources. Set `NLTK_DATA` to the same directory when starting a new shell. The SQLite demo uses only the standard library.
 
 ### Index public documents
 
