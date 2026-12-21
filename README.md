@@ -1,5 +1,13 @@
 # Legal & Financial Document Analyzer
 
+**[Try Folio in your browser](https://folio-analyzer-vb02.normalbasil32.chatgpt.site/)** · [Web source](web/)
+
+Select a fictional filing, contract or earnings call, or open a text PDF or UTF-8 TXT file. Ask a question, then click its page citation to highlight the source. Try “What were the main risk factors?” on the two Northstar filings.
+
+Folio searches one document at a time in browser memory using word overlap, phrase matches and financial terms. It quotes the highest-ranked sentence. Refreshing clears opened files and chat history. Files stay on your device. The demo supports files up to 20 MB each and PDFs up to 300 pages. Scans need OCR first.
+
+To run the web demo locally, use `python -m http.server 8000 --bind 127.0.0.1 --directory web` and open [localhost:8000](http://localhost:8000/). The browser edition includes [PDF.js 6.5.438](https://www.npmjs.com/package/pdfjs-dist/v/6.5.438) under its [Apache 2.0 license](web/vendor/LICENSE). The Python version below adds persistent indexes, metadata filters and optional model integrations.
+
 Ask a question about a filing, earnings call or contract and trace the answer to a sentence, file and page. Filter by company, year, quarter and document type before ranking passages. The default Python CLI runs offline with SQLite.
 
 ## Try it in one minute

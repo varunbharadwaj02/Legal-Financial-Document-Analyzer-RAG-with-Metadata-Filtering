@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · Legal & Financial Document Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"><i></i><i></i><i></i></span>Folio</div>
+  <span class="product">Document analyzer</span>
+  <span class="privacy"><span data-icon="lock"></span>Processed on this device</span>
+  <a href="https://github.com/varunbharadwaj02/Legal-Financial-Document-Analyzer-RAG-with-Metadata-Filtering" target="_blank" rel="noopener"><span data-icon="code"></span>GitHub</a>
+</header>
+<main>
+  <aside>
+    <div class="row"><h2>Documents</h2><span id="count"></span></div>
+    <button id="upload"><span data-icon="upload"></span>Open document</button>
+    <input type="file" hidden id="files" multiple accept=".pdf,.txt">
+    <small id="status" role="status">Drop PDF or TXT files here · 20 MB each</small>
+    <div id="library"></div>
+    <footer><span data-icon="info"></span>Sample documents are fictional. Opened files clear on refresh.</footer>
+  </aside>
+  <section id="reader" aria-label="Document reader">
+    <div class="toolbar">
+      <strong id="filename"></strong>
+      <button id="prev" aria-label="Previous page" data-icon="prev"></button>
+      <span id="page"></span>
+      <button id="next" aria-label="Next page" data-icon="next"></button>
+      <button id="expand" data-icon="expand" aria-label="Toggle wide reading view"></button>
+    </div>
+    <div id="scroll"><article id="paper"></article></div>
+  </section>
+  <section id="chat" aria-label="Document questions">
+    <div class="toolbar"><span data-icon="spark"></span><h2>Ask Folio</h2><button id="clear" aria-label="Clear conversation" title="Clear conversation" data-icon="reset"></button></div>
+    <div id="messages" aria-live="polite"></div>
+    <div id="bottom">
+      <div id="ideas"></div>
+      <form>
+        <textarea id="question" rows="2" aria-label="Question about selected document" placeholder="Ask about this document…" maxlength="600" required></textarea>
+        <div class="row"><small><span data-icon="file"></span><span id="scope"></span></small><button id="send" aria-label="Ask question" data-icon="send"></button></div>
+      </form>
+      <small>Answers quote the selected document. Check the source.</small>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
