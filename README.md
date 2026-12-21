@@ -1,10 +1,25 @@
-# Legal / Financial Document Analyzer
+# Legal & Financial Document Analyzer
 
-Index company filings, earnings transcripts and contracts. Retrieve by sentence, display nearby context and answer with references to the source file and page. Four fictional text documents are included, with conflicting quarterly disclosures to exercise the filters.
+Ask a question about a filing, earnings call or contract and trace the answer to a sentence, file and page. Filter by company, year, quarter and document type before ranking passages. The default Python CLI runs offline with SQLite.
 
-## Quick start on Windows
+## Try it in one minute
 
-Extract the ZIP, open PowerShell in this folder and use Python 3.11 or 3.12. The SQLite demo uses the Python standard library.
+With Python 3.11 or 3.12 installed, run these commands in a terminal. On Windows, use `py -3.11` if your `python` command selects another version.
+
+~~~sh
+git clone https://github.com/varunbharadwaj02/Legal-Financial-Document-Analyzer-RAG-with-Metadata-Filtering.git document-analyzer
+cd document-analyzer
+python demo.py
+~~~
+
+The demo indexes four fictional documents in a temporary directory. Northstar cites currency losses in Q2 and supplier delays in Q3. The last query isolates Vela’s contract from its earnings call. The demo checks each source, page and key phrase before printing the answer.
+
+![Terminal output from the demo showing two quarterly risk disclosures and a contract notice period, each with a citation](docs/demo.svg)
+
+## Query a persistent index
+
+Run from the project folder. The following commands write to `data/` and return JSON with the applied filters, quotations and neighboring sentences.
+
 
 ~~~powershell
 py -3.11 analyzer.py seed
@@ -16,6 +31,14 @@ py -3.11 -m unittest -v
 The first query returns supplier delays and copper price volatility, source northstar-q3.txt, page 1. Change Q3 to Q2 to retrieve currency losses and customer concentration. The JSON response includes the matched sentence, surrounding context, applied filters and source metadata.
 
 ## Semantic retrieval and PDFs
+
+Create a virtual environment for the optional integrations. In PowerShell, run the following commands and use the activated environment for subsequent examples.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+~~~
 
 ### Index public documents
 
@@ -30,8 +53,6 @@ python check_retrieval.py --backend chroma
 The generated-answer command requires Ollama running locally with the named model installed. With PostgreSQL configured as described below, substitute `--backend postgres` in all three commands. To ingest with Unstructured, install `requirements-ocr.txt` and add `--parser unstructured` to the seed command. Use a fresh index when comparing parsers. The retrieval check runs three scoped questions, validates the passage metadata and context, then reports median and maximum warm latency across 15 queries including embedding time.
 
 ~~~powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python analyzer.py --backend chroma --encoder minilm seed --engine llama
 .\.venv\Scripts\python analyzer.py --backend chroma --encoder minilm ingest .\filing.pdf --engine llama --company northstar --year 2025 --quarter Q3 --kind filing
 .\.venv\Scripts\python analyzer.py --backend chroma --encoder minilm ask "What supply risks did management identify?" --company northstar --year 2025 --quarter Q3 --k 2
@@ -67,4 +88,14 @@ Explicit filters cover company, filing year, quarter and document kind. Year and
 The index is append-only for document revisions. Repeating an identical ingest deduplicates chunks. To replace a corpus, build a fresh index. Text fixtures have a single logical page and PDF citations use physical pages starting at 1. Sentence windows stay on their page. Neither PDF extraction nor model answers should substitute for checking the cited source.
 
 Run python -m unittest -v to evaluate period isolation, contract filters, evidence windows, missing data and repeat ingestion. Chroma and LlamaIndex checks run when installed.
+
+## Roadmap
+
+- **Compare periods.** Return two independently scoped sets of citations for a question that spans quarters. Preserve the existing single-period JSON format.
+- **Track revisions.** Let users select a filing revision and check that superseded passages stay out of results.
+- **Measure retrieval quality.** Publish a small set of annotated public questions with expected pages and report how often the correct page appears among the first three results.
+
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md) for test commands and examples of useful bug reports. The [release notes](CHANGELOG.md) describe the current candidate and index compatibility. Original project code is available under the [MIT License](LICENSE). Publisher-hosted documents retain their respective rights.
 

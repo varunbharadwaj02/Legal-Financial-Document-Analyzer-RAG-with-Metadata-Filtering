@@ -44,6 +44,16 @@ class AnalyzerTests(unittest.TestCase):
         self.seed(self.store)
         self.assertEqual(before,self.store.search(self.encoder.encode(["risk"])[0],{},20))
 
+    def test_page_citation_after_blank_page(self):
+        metadata = dict(company="example", year=2025, quarter="Q3", kind="filing")
+        pages = ["This sentence belongs to page one.", "", "Inventory rose. Freight costs fell."]
+        with patch("analyzer.pages", return_value=pages):
+            ingest(self.store, self.encoder, Path("report.pdf"), metadata)
+        result = ask(self.store, self.encoder, "Freight costs", metadata, 1)
+        hit = result["evidence"][0]
+        self.assertEqual((hit["source"], hit["page"]), ("report.pdf", 3))
+        self.assertEqual(hit["context"], pages[2])
+
     def test_model_quote_must_match_its_cited_source(self):
         question = "What were the risk factors for Q3 2025?"
         filters = {"company": "northstar"}
