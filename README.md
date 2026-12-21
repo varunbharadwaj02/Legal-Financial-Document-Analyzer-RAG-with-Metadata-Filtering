@@ -97,5 +97,5 @@ Run python -m unittest -v to evaluate period isolation, contract filters, eviden
 
 ## Contributing
 
-See the [contribution guide](CONTRIBUTING.md) for test commands and examples of useful bug reports. The [release notes](CHANGELOG.md) describe the current candidate and index compatibility. Original project code is available under the [MIT License](LICENSE). Publisher-hosted documents retain their respective rights.
+See the [contribution guide](CONTRIBUTING.md) for test commands and examples of useful bug reports. The [release notes](CHANGELOG.md) describe v1.0 and index compatibility. Original project code is available under the [MIT License](LICENSE). Publisher-hosted documents retain their respective rights.
 

@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.0.0 release candidate
+## v1.0
+
+This first release makes the analyzer available under the MIT License.
 
 - Index UTF-8 text and text PDFs, then retrieve sentence windows by company, document type, year and quarter.
 - Return evidence with file names, page numbers, quotations and surrounding text. Check optional Ollama quotations against their cited windows.
